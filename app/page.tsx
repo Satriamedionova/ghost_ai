@@ -1,65 +1,63 @@
-import Image from "next/image";
+"use client"
+
+import { useState } from "react"
+
+import { EditorNavbar } from "@/components/editor/editor-navbar"
+import { ProjectSidebar } from "@/components/editor/project-sidebar"
 
 export default function Home() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-background text-foreground">
+      <EditorNavbar
+        isSidebarOpen={isSidebarOpen}
+        onToggleSidebar={() => setIsSidebarOpen((current) => !current)}
+      />
+
+      <ProjectSidebar
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
+
+      <section className="pt-16">
+        <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-7xl flex-col gap-6 p-6 lg:p-10">
+          <div className="rounded-3xl border border-border/60 bg-card/80 p-6 shadow-[0_24px_60px_rgba(15,23,42,0.35)] backdrop-blur-xl">
+            <p className="text-sm uppercase tracking-[0.28em] text-muted-foreground">
+              Editor shell
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+              A polished workspace chrome for the next editor chapters.
+            </h1>
+            <p className="mt-4 max-w-2xl text-muted-foreground">
+              The top navbar and floating project sidebar are now in place, with the sidebar
+              sliding in without displacing the canvas area beneath it.
+            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+            <article className="rounded-3xl border border-border/60 bg-card/70 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.25)] backdrop-blur-xl">
+              <h2 className="text-xl font-semibold text-foreground">Canvas preview</h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                This section is intentionally left open for the upcoming editor content, while the
+                chrome around it remains stable and reusable.
+              </p>
+              <div className="mt-6 rounded-2xl border border-dashed border-border/70 bg-background/70 p-4 text-sm text-muted-foreground">
+                Placeholder board area for the editor surface.
+              </div>
+            </article>
+
+            <article className="rounded-3xl border border-border/60 bg-card/70 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.25)] backdrop-blur-xl">
+              <h2 className="text-xl font-semibold text-foreground">Status</h2>
+              <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+                <li>• Sidebar toggle state is handled in the home page.</li>
+                <li>• The navbar and project shell follow the dark design tokens from the app theme.</li>
+                <li>• Dialog wiring remains available for future modal work.</li>
+              </ul>
+            </article>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+      </section>
+    </main>
+  )
 }
